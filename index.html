@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofolio Saya</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #4f46e5;
+      --primary-soft: #eef2ff;
+      --bg: #0f172a;
+      --card: #020617;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --accent: #22c55e;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #1d2433 0, #020617 55%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    header {
+      padding: 18px 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .tagline-mini {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .hero-title {
+      font-size: 2.1rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(135deg, #4f46e5, #22c55e);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 14px;
+    }
+
+    .hero-meta span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      margin-right: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-actions .btn {
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(79, 70, 229, 0.35);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* HERO RIGHT IMAGE */
+    .hero-right {
+      background: radial-gradient(circle at top, #4f46e5 0, #020617 55%);
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      text-align: center;
+    }
+
+    .hero-right img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255,255,255,0.4);
+      margin-bottom: 10px;
+    }
+
+    .hero-name {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .hero-role {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    /* GRID MAIN */
+    .grid-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.2fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* SKILLS */
+    .skill-tags span {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15,23,42,0.9);
+      margin-right: 6px;
+      font-size: 0.75rem;
+    }
+
+    /* PROJECT ITEM WITH IMAGE */
+    .project-item {
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(15,23,42,0.9);
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .project-item img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .project-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .project-stack {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    /* FEATURES */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.feature-card {
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.25);
+}
+
+.feature-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.feature-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-main {
+    grid-template-columns: 1fr;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div>
+      <div class="logo-text">PORTOFOLIO</div>
+      <div class="tagline-mini">Sistem Informasi • Pemrograman</div>
+    </div>
+    <div class="pill">Fullstack Ready</div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <!-- LEFT -->
+    <div>
+      <h1 class="hero-title">
+        Saya <span class="highlight">Rangga Galih Wardani</span><br>
+        S1 - Sistem Informasi.
+      </h1>
+
+      <p class="hero-sub">
+        Lulusan Sistem Informasi dengan fokus pada pemrograman web dan
+        pengembangan aplikasi berbasis sistem informasi enterprise.
+      </p>
+
+      <div class="hero-meta">
+        <span>Fullstack Dev</span>
+        <span>Web & Mobile </span>
+        <span>Developer</span>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="hero-right">
+      <!-- FOTO PROFIL -->
+      <img src="img/ppbasso.png" alt="Foto Profil">
+
+      <div class="hero-name">Rangga Galih Wardani</div>
+      <div class="hero-role">Fullstack Developer • Sistem Informasi</div>
+    </div>
+  </section>
+
+  <!-- MAIN GRID -->
+  <section class="grid-main">
+    <div>
+
+      <!-- ABOUT -->
+      <article class="card">
+        <div class="card-title">Tentang Saya</div>
+        <div class="card-sub">Profil singkat</div>
+        <p>
+          Saya adalah lulusan Sistem Informasi dengan ketertarikan pada
+          pengembangan aplikasi web/ Mobile, database, dan integrasi sistem. Fokus pada
+          pemrograman Fullstack.
+        </p>
+      </article>
+
+      <!-- EXPERIENCE -->
+      <article class="card">
+        <div class="card-title">Pengalaman</div>
+        <div class="card-sub">Magang & Proyek</div>
+
+        <p><b>PT Hasan Network Grup — IT Support</b><br>
+          2024–2025<br>
+          *Mengembangkan sistem streaming CCTV berbasis web, server Linux, dan dashboard internal.
+        </p>
+        <p>
+          *Mengembangkan sistem Web Dengan Dashboard Admin CMS untuk klien perusahaan.
+        </p>
+        <p>
+          *Mengembangkan sistem aplikasi internal untuk kebutuhan manajemen data perusahaan.
+        </p>
+        <p>
+          *Perbaikan CCTV dan Pemasangan CCTV.
+        </p>
+        <p>
+          *Maintenance Komputer dan Jaringan Basic .
+        </p>
+      </article>
+
+      <!-- PROJECTS -->
+      <article class="card" id="projects">
+        <div class="card-title">Proyek Terbaru</div>
+        <div class="card-sub">Beberapa hasil kerja saya</div>
+
+        <!-- PROJECT 1 -->
+        <div class="project-item">
+          <img src="img/cctvstreaming.png" alt="Proyek 1">
+          <img src="img/portal.png" alt="Proyek 2">
+          <div class="project-name">Sistem Streaming CCTV Web</div>
+          <div class="project-stack">PHP • MySQL • Linux Server</div>
+          <div class="project-desc">
+            Dashboard CCTV multi lokasi berbasis web dengan integrasi streaming server.
+          </div>
+        </div>
+
+        <!-- PROJECT 2 -->
+        <div class="project-item">
+          <img src="img/ebsite.png" alt="Proyek 2">
+          <img src="img/admin web.png" alt="Proyek 2">
+          <div class="project-name">Website Perusahaan</div>
+          <div class="project-stack">PHP • Bootstrap • Dashboard Admin</div>
+          <div class="project-desc">
+            Website profil perusahaan lengkap dengan halaman admin untuk kelola konten.
+          </div>
+        </div>
+
+        <div class="project-item">
+          <img src="img/cmslogin.png" alt="Proyek 3">
+          <img src="img/dascms.png" alt="Proyek 3">
+          <div class="project-name">CMS (Content Management System)</div>
+          <div class="project-stack">PHP • Bootstrap • HTML • Dashboard Admin</div>
+          <div class="project-desc">
+            CMS untuk manajemen konten website dengan antarmuka admin yang user-friendly.
+          </div>
+        </div>
+
+        <div class="project-item">
+          <img src="img/lokanaralogin.png" alt="Proyek 4">
+          <img src="img/Lokanaradashboard.png" alt="Proyek 4">
+          <div class="project-name">E-Commerce Lokanara</div>
+          <div class="project-stack">PHP • Bootstrap • HTML • JavaScript • DLL • Dashboard Admin, Seller, Buyer, Executive</div>
+          <div class="project-desc">
+            Sistem E-Commerce lengkap dengan fitur multi user dan dashboard manajemen.
+          </div>
+        </div>
+
+
+        <div class="project-item">
+          <img src="img/project4.png" alt="Proyek 5">
+          <div class="project-name">SPK Pemilihan Universitas Terbaik di Surakarta Berdasarkan Nilai</div>
+          <div class="project-stack">PHP • Bootstrap • HTML • JavaScript </div>
+          <div class="project-desc">
+            Sistem Pendukung Keputusan (SPK) untuk memilih universitas terbaik di Surakarta menggunakan metode AHP.
+          </div>
+        </div>
+
+        <div class="project-item">
+          <img src="img/project3.png" alt="Proyek 6">
+          <div class="project-name">Sistem SIM RS Gigi</div>
+          <div class="project-stack">PHP • Bootstrap • HTML • JavaScript </div>
+          <div class="project-desc">
+            Sistem Informasi Manajemen (SIM) untuk Klinik Gigi yang mencakup manajemen pasien, jadwal dokter, dan laporan keuangan.
+          </div>
+        </div>
+
+        <div class="project-item">
+          <img src="img/modul.png" alt="Proyek 7">
+          <div class="project-name">Aplikasi Pembelajaran Bahasa Arab</div>
+          <div class="project-stack">CSS  • HTML • JavaScript </div>
+          <div class="project-desc">
+            Aplikasi web interaktif untuk pembelajaran bahasa Arab dengan fitur latihan soal dan materi pembelajaran.
+          </div>
+        </div>
+
+        <div class="project-item">
+          <img src="img/zenithtok.png" alt="Proyek 8">
+          <img src="img/zenith.png" alt="Proyek 8">
+          <div class="project-name">Aplikasi Belanja Online</div>
+          <div class="project-stack">CSS  • HTML • JavaScript • Laravel</div>
+          <div class="project-desc">
+            Aplikasi web e-commerce sederhana yang memungkinkan pengguna untuk menjelajahi produk, menambahkannya ke keranjang. 
+          </div>
+        </div>
+
+        <div class="project-item">
+          <img src="img/tandatanganonline.png" alt="Proyek 8">
+          <img src="img/Tandatangan dahs.png" alt="Proyek 8">
+          <div class="project-name">Aplikasi Tanda Tangan Online Berbasis QR Genie</div>
+          <div class="project-stack">CSS  • HTML • JavaScript • Laravel</div>
+          <div class="project-desc">
+            Sistem aplikasi tanda tangan digital yang memungkinkan pengguna untuk menandatangani dokumen secara online menggunakan teknologi QR code.
+          </div>
+        </div>
+
+        <div class="project-item">
+          <img src="img/budgetbro.png" alt="Proyek 9">
+          <img src="img/budgetbro2.png" alt="Proyek 9">
+          <div class="project-name">Aplikasi Mobile Pengelolaan Uang</div>
+          <div class="project-stack">CSS  • Flutter • JavaScript • Laravel</div>
+          <div class="project-desc">
+            Aplikasi Mobile untuk membantu pengguna mengelola keuangan pribadi, mencatat pengeluaran dan pemasukan secara efisien.
+          </div>
+        </div>
+
+      </article>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div>
+      <!-- SKILLS -->
+      <article class="card">
+        <div class="card-title">Keahlian</div>
+        <div class="skill-tags">
+          <span>PHP</span>
+          <span>HTML & CSS</span>
+          <span>JavaScript</span>
+          <span>MySQL</span>
+          <span>Bootstrap</span>
+          <span>GitHub</span>
+          <span>Linux Server</span>
+        </div>
+      </article>
+
+      <!-- CONTACT -->
+      <article class="card" id="contact">
+        <div class="card-title">Kontak</div>
+        <p>Email: galehrangga24@gmail.com</p>
+        <p>WhatsApp: +62 813 9098 1844</p>
+        <p>Domisili: Plesungan, Karanganyar</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Rangga Galih wardani. Semua hak dilindungi.
+  </footer>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
